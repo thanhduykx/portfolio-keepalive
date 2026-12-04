@@ -1,0 +1,36 @@
+name: Portfolio health check
+
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: portfolio-health-check
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check portfolio health
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error \
+            --connect-timeout 15 --max-time 90 \
+            --retry 1 --retry-delay 5 --retry-max-time 190 \
+            --output health.json \
+            https://anhhoduong.id.vn/health
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          health = json.loads(Path('health.json').read_text())
+          if health.get('status') != 'ok':
+              raise SystemExit('Portfolio health response did not report status=ok')
+          print('Portfolio is healthy: https://anhhoduong.id.vn/health')
+          PY
