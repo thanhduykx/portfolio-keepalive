@@ -10,3 +10,11 @@ GitHub schedules can be delayed or dropped under load. Public repository schedul
 
 Render Free instance hours remain shared across the workspace (750 hours per calendar month).
 Disable this workflow from Actions to stop the recurring requests.
+
+
+<!-- thanhduykx-authorship -->
+## Authorship & Copyright
+
+**Thanh Duy-Steve Author** · [@thanhduykx](https://github.com/thanhduykx)
+
+Attribution and copyright information for original contributions is available in [AUTHORSHIP.md](AUTHORSHIP.md).
